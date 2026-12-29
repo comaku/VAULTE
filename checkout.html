@@ -859,30 +859,27 @@ $("submitOrder").addEventListener("click",async() => {
       body:JSON.stringify(order)
     });
 
-    showToast("Order submitted. Await payment verification.");
+   showToast("Order submitted. Returning to the shop...");
 
-    localStorage.removeItem("vaulteCart");
+// Clear the completed order
+localStorage.removeItem("vaulteCart");
 
-    $("checkoutForm").reset();
-    $("receiptFile").value = "";
-    $("receiptStatus").textContent = "Receipt uploaded and order submitted.";
-    $("progress").style.display = "none";
-    $("progressBar").style.width = "0";
-    uploadedReceiptUrl = "";
-    uploadedReceiptName = "";
-    cart = [];
+$("checkoutForm").reset();
+$("receiptFile").value = "";
+$("receiptStatus").textContent = "Receipt uploaded and order submitted.";
+$("progress").style.display = "none";
+$("progressBar").style.width = "0";
 
-    renderSummary();
-
-  } catch(error) {
-    showToast("Order submission failed. Please try again.");
-  } finally {
-    button.textContent = "COMPLETE CHECKOUT →";
-    renderSummary();
-  }
-});
+uploadedReceiptUrl = "";
+uploadedReceiptName = "";
+cart = [];
 
 renderSummary();
+
+// Return to the main e-commerce page
+setTimeout(() => {
+  window.location.replace("index.html");
+}, 1800);
 </script>
 </body>
 </html>
