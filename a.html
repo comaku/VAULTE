@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>VAULTÉ | Secure Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#080807;
+  --panel:#141410;
+  --gold:#d5a83f;
+  --gold2:#f3d57d;
+  --white:#f8f5ec;
+  --muted:#aaa69b;
+  --line:rgba(213,168,63,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  border-bottom:1px solid var(--line);
+  padding:20px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font:800 28px Manrope;
+  letter-spacing:5px;
+  color:var(--gold2);
+}
+.back-link{
+  color:var(--gold2);
+  font-size:12px;
+  text-decoration:none;
+}
+main{
+  width:min(1120px,92%);
+  margin:55px auto;
+}
+.heading{margin-bottom:35px}
+.eyebrow{
+  color:var(--gold2);
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:800;
+}
+h1{
+  font:800 clamp(30px,5vw,48px) Manrope;
+  margin:12px 0;
+}
+.heading p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);
+  gap:28px;
+  align-items:start;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:26px;
+  margin-bottom:22px;
+}
+.section-title{
+  color:var(--gold2);
+  font:800 11px Manrope;
+  letter-spacing:1.5px;
+  margin-bottom:22px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{
+  display:block;
+  color:var(--gold2);
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+input,select,textarea{
+  width:100%;
+  margin-top:8px;
+  padding:14px;
+  border:1px solid var(--line);
+  background:#090907;
+  color:white;
+  outline:none;
+  border-radius:2px;
+  font-size:12px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold2);
+}
+textarea{
+  min-height:85px;
+  resize:vertical;
+}
+select option{background:#111}
+.bank-card{
+  background:linear-gradient(135deg,#211b0e,#10100d);
+  border:1px solid var(--line);
+  padding:20px;
+}
+.bank-heading{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  color:var(--gold2);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:18px;
+}
+.bank-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 0;
+  border-bottom:1px solid #ffffff12;
+  font-size:11px;
+}
+.bank-row span{color:var(--muted)}
+.bank-row strong{text-align:right}
+.account-number{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:18px 0;
+}
+.account-number strong{
+  color:var(--gold2);
+  font:800 22px Manrope;
+  letter-spacing:2px;
+}
+.copy-btn{
+  padding:9px 12px;
+  border:1px solid var(--gold);
+  color:var(--gold2);
+  background:transparent;
+  font-size:9px;
+  font-weight:800;
+}
+.amount-box{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#080807;
+  padding:15px;
+  gap:10px;
+}
+.amount-box span{font-size:10px;color:var(--muted)}
+.amount-box strong{
+  font:800 21px Manrope;
+  color:var(--gold2);
+}
+.bank-note{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin-top:14px;
+}
+.upload-box{
+  border:1px dashed rgba(213,168,63,.6);
+  background:#0b0b09;
+  padding:24px;
+  text-align:center;
+}
+.upload-box p{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:8px;
+}
+.upload-box input{border:0;padding:12px 0}
+.upload-btn,.submit-btn{
+  width:100%;
+  padding:16px;
+  border:0;
+  background:linear-gradient(120deg,#b88a2e,#f4d681);
+  color:#171108;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.upload-btn{margin-top:12px}
+.upload-btn:disabled,.submit-btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.status{
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:13px;
+}
+.progress{
+  height:4px;
+  background:#302719;
+  margin-top:12px;
+  display:none;
+}
+.progress span{
+  display:block;
+  width:0;
+  height:100%;
+  background:var(--gold2);
+}
+.summary{
+  position:sticky;
+  top:20px;
+}
+.order-item{
+  display:grid;
+  grid-template-columns:58px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid #ffffff12;
+}
+.order-item img{
+  width:58px;
+  height:65px;
+  object-fit:cover;
+  background:#25231d;
+}
+.order-item strong{
+  display:block;
+  font-size:11px;
+}
+.order-item small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:6px;
+}
+.order-item b{
+  color:var(--gold2);
+  font-size:10px;
+  white-space:nowrap;
+}
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  font-size:11px;
+}
+.summary-line span{color:var(--muted)}
+.total{
+  border-top:1px solid var(--line);
+  padding-top:19px;
+  margin-top:8px;
+  font-weight:800;
+}
+.total strong{
+  color:var(--gold2);
+  font:800 23px Manrope;
+}
+.submit-btn{margin-top:20px}
+.small-note{
+  font-size:9px;
+  color:var(--muted);
+  line-height:1.7;
+  text-align:center;
+  margin-top:13px;
+}
+.empty{
+  color:var(--muted);
+  font-size:12px;
+  padding:15px 0;
+}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%);
+  background:var(--gold2);
+  color:#171108;
+  padding:14px 20px;
+  font-size:11px;
+  font-weight:800;
+  display:none;
+  z-index:10;
+  width:max-content;
+  max-width:90%;
+}
+.toast.show{display:block}
+footer{
+  text-align:center;
+  border-top:1px solid var(--line);
+  padding:25px;
+  color:var(--muted);
+  font-size:10px;
+}
+@media(max-width:800px){
+  main{margin:35px auto}
+  .layout{grid-template-columns:1fr}
+  .summary{position:static;grid-row:1}
+}
+@media(max-width:520px){
+  header{padding:17px 5%}
+  .logo{font-size:23px}
+  main{width:92%;margin:30px auto}
+  .panel{padding:19px 15px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .bank-heading{font-size:9px}
+  .account-number strong{font-size:18px}
+  .order-item{grid-template-columns:48px 1fr auto;gap:9px}
+  .order-item img{width:48px;height:55px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">VAULTÉ</div>
+  <a class="back-link" href="index.html">← BACK TO SHOP</a>
+</header>
+
+<main>
+  <div class="heading">
+    <div class="eyebrow">VAULTÉ / SECURE ORDER</div>
+    <h1>Complete Your Order.</h1>
+    <p>Provide your delivery information, review your order and complete your bank transfer.</p>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <h2 class="section-title">01 / CUSTOMER INFORMATION</h2>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Full Name *
+                <input id="customerName" required autocomplete="name" placeholder="Enter your full name">
+              </label>
+            </div>
+            <div class="field">
+              <label>Email Address *
+                <input id="customerEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+              </label>
+            </div>
+            <div class="field">
+              <label>Phone Number *
+                <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="08012345678">
+              </label>
+            </div>
+            <div class="field full">
+              <label>WhatsApp Number
+                <input id="customerWhatsapp" type="tel" placeholder="Optional">
+              </label>
+            </div>
+            <div class="field">
+              <label>State *
+                <select id="customerState" required>
+                  <option value="">Select state</option>
+                </select>
+              </label>
+            </div>
+            <div class="field">
+              <label>City / Town *
+                <input id="customerCity" required placeholder="e.g. Ikeja">
+              </label>
+            </div>
+            <div class="field full">
+              <label>Full Delivery Address *
+                <textarea id="customerAddress" required placeholder="House number, street, area and landmark"></textarea>
+              </label>
+            </div>
+            <div class="field full">
+              <label>Additional Delivery Instructions
+                <textarea id="customerNote" placeholder="Optional delivery instructions"></textarea>
+              </label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">02 / PAYMENT BY BANK TRANSFER</h2>
+        <div class="bank-card">
+          <div class="bank-heading">
+            <span>VAULTÉ BANK TRANSFER DETAILS</span>
+            <span>BANK TRANSFER</span>
+          </div>
+          <div class="bank-row">
+            <span>Bank Name</span>
+            <strong id="bankName">ADD BANK NAME</strong>
+          </div>
+          <div class="bank-row">
+            <span>Account Name</span>
+            <strong id="accountName">ADD ACCOUNT NAME</strong>
+          </div>
+          <div class="account-number">
+            <div>
+              <small style="color:var(--muted);font-size:8px;letter-spacing:2px">ACCOUNT NUMBER</small>
+              <br>
+              <strong id="accountNumber">0000000000</strong>
+            </div>
+            <button class="copy-btn" id="copyAccount" type="button">COPY</button>
+          </div>
+          <div class="amount-box">
+            <span>AMOUNT TO TRANSFER</span>
+            <strong id="transferAmount">₦0</strong>
+          </div>
+          <p class="bank-note">Please transfer the exact amount displayed above. Your payment will be verified by the VAULTÉ team before your order is confirmed.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">03 / UPLOAD PAYMENT RECEIPT</h2>
+        <div class="upload-box">
+          <label for="receiptFile">SELECT YOUR PAYMENT RECEIPT</label>
+          <input type="file" id="receiptFile" accept=".jpg,.jpeg,.png,.webp,.pdf">
+          <p>Accepted formats: JPG, PNG, WEBP and PDF. Maximum size: 8MB.</p>
+          <div class="progress" id="progress"><span id="progressBar"></span></div>
+          <button type="button" class="upload-btn" id="uploadButton">UPLOAD RECEIPT</button>
+          <div class="status" id="receiptStatus">Select your receipt and upload it to continue.</div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel summary">
+      <h2 class="section-title">YOUR ORDER</h2>
+      <div id="orderItems"></div>
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <strong id="subtotal">₦0</strong>
+      </div>
+      <div class="summary-line">
+        <span>Delivery Fee</span>
+        <strong id="delivery">Select state</strong>
+      </div>
+      <div class="summary-line total">
+        <span>Total to Pay</span>
+        <strong id="total">₦0</strong>
+      </div>
+      <button type="button" class="submit-btn" id="submitOrder" disabled>COMPLETE CHECKOUT →</button>
+      <p class="small-note" id="submitHint">Select your state and upload your payment receipt to continue.</p>
+    </aside>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> VAULTÉ. ALL RIGHTS RESERVED.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================
+   VAULTÉ CHECKOUT CONFIGURATION
+========================================== */
+
+/* Replace these with your real bank details. */
+const PAYMENT_DETAILS = {
+  bankName: "ADD YOUR BANK NAME",
+  accountName: "ADD YOUR ACCOUNT NAME",
+  accountNumber: "0000000000"
+};
+
+/* Cloudinary unsigned upload configuration. */
+const CLOUDINARY_CONFIG = {
+  cloudName: "YOUR_CLOUDINARY_CLOUD_NAME",
+  uploadPreset: "YOUR_UNSIGNED_UPLOAD_PRESET"
+};
+
+/* Paste your deployed Google Apps Script Web App URL here. */
+const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+/*
+  EDIT THESE SAMPLE DELIVERY FEES BEFORE LAUNCH.
+  Values are illustrative and are not verified courier quotations.
+*/
+const DELIVERY_FEES = {
+  "Abia":3500,
+  "Adamawa":6500,
+  "Akwa Ibom":4500,
+  "Anambra":3500,
+  "Bauchi":6000,
+  "Bayelsa":5000,
+  "Benue":4500,
+  "Borno":7000,
+  "Cross River":5000,
+  "Delta":4500,
+  "Ebonyi":4000,
+  "Edo":4000,
+  "Ekiti":4500,
+  "Enugu":3500,
+  "FCT":4000,
+  "Gombe":6500,
+  "Imo":4000,
+  "Jigawa":6500,
+  "Kaduna":5500,
+  "Kano":6000,
+  "Katsina":6500,
+  "Kebbi":7000,
+  "Kogi":4500,
+  "Kwara":4500,
+  "Lagos":2000,
+  "Nasarawa":4000,
+  "Niger":5000,
+  "Ogun":2500,
+  "Ondo":4000,
+  "Osun":3500,
+  "Oyo":3500,
+  "Plateau":6000,
+  "Rivers":5000,
+  "Sokoto":7500,
+  "Taraba":7000,
+  "Yobe":7000,
+  "Zamfara":7000
+};
+
+const $ = id => document.getElementById(id);
+const money = value => "₦" + Number(value || 0).toLocaleString("en-NG");
+
+let cart = [];
+let uploadedReceiptUrl = "";
+let uploadedReceiptName = "";
+
+/* Read the cart passed by the shop page. */
+try {
+  cart = JSON.parse(localStorage.getItem("vaulteCart") || "[]");
+  if (!Array.isArray(cart)) cart = [];
+} catch(error) {
+  cart = [];
+}
+
+/* Normalize and validate cart item values. */
+cart = cart.map(item => ({
+  id: item.id || "",
+  name: item.name || item.productName || "VAULTÉ Product",
+  price: Number(item.price || item.unitPrice || 0),
+  size: item.size || "N/A",
+  qty: Math.max(1, Number(item.qty || item.quantity || 1)),
+  image: item.image || "",
+  material: item.material || ""
+})).filter(item => item.price >= 0);
+
+/* Populate states. */
+Object.keys(DELIVERY_FEES).sort().forEach(state => {
+  const option = document.createElement("option");
+  option.value = state;
+  option.textContent = state;
+  $("customerState").appendChild(option);
+});
+
+/* Show bank details. */
+$("bankName").textContent = PAYMENT_DETAILS.bankName;
+$("accountName").textContent = PAYMENT_DETAILS.accountName;
+$("accountNumber").textContent = PAYMENT_DETAILS.accountNumber;
+$("year").textContent = new Date().getFullYear();
+
+function getSubtotal(){
+  return cart.reduce((sum,item) => sum + item.price * item.qty, 0);
+}
+
+function getDeliveryFee(){
+  const state = $("customerState").value;
+  return Object.prototype.hasOwnProperty.call(DELIVERY_FEES,state)
+    ? DELIVERY_FEES[state] : null;
+}
+
+function showToast(message){
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"),3000);
+}
+
+function renderSummary(){
+  const subtotal = getSubtotal();
+  const deliveryFee = getDeliveryFee();
+  const total = subtotal + (deliveryFee === null ? 0 : deliveryFee);
+
+  if(!cart.length){
+    $("orderItems").innerHTML = '<div class="empty">Your shopping bag is empty. Return to the shop to add products.</div>';
+  } else {
+    $("orderItems").innerHTML = cart.map(item => `
+      <div class="order-item">
+        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}"
+          onerror="this.style.visibility='hidden'">
+        <div>
+          <strong>${escapeHTML(item.name)}</strong>
+          <small>Size: ${escapeHTML(item.size)} · Qty: ${item.qty}</small>
+          <small>${escapeHTML(item.material)}</small>
+        </div>
+        <b>${money(item.price * item.qty)}</b>
+      </div>
+    `).join("");
+  }
+
+  $("subtotal").textContent = money(subtotal);
+  $("delivery").textContent = deliveryFee === null ? "Select state" : money(deliveryFee);
+  $("total").textContent = deliveryFee === null ? "Select state" : money(total);
+  $("transferAmount").textContent = deliveryFee === null
+    ? money(subtotal) + " + delivery"
+    : money(total);
+
+  $("submitOrder").disabled = !cart.length || deliveryFee === null || !uploadedReceiptUrl;
+
+  $("submitHint").textContent = !cart.length
+    ? "Your shopping bag is empty."
+    : deliveryFee === null
+      ? "Select your delivery state."
+      : !uploadedReceiptUrl
+        ? "Upload your payment receipt to continue."
+        : "Your receipt is uploaded. You can now submit your order.";
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+$("customerState").addEventListener("change",() => {
+  uploadedReceiptUrl = "";
+  uploadedReceiptName = "";
+  $("receiptFile").value = "";
+  $("receiptStatus").textContent = "Delivery fee changed. Please upload a receipt for the updated total.";
+  $("uploadButton").textContent = "UPLOAD RECEIPT";
+  renderSummary();
+});
+
+$("copyAccount").addEventListener("click",async() => {
+  try {
+    await navigator.clipboard.writeText(PAYMENT_DETAILS.accountNumber);
+    showToast("Account number copied.");
+  } catch(error) {
+    showToast("Please copy the account number manually.");
+  }
+});
+
+/* Validate selected receipt. */
+$("receiptFile").addEventListener("change",() => {
+  const file = $("receiptFile").files[0];
+  uploadedReceiptUrl = "";
+  uploadedReceiptName = "";
+  renderSummary();
+
+  if(!file){
+    $("receiptStatus").textContent = "Select your payment receipt.";
+    return;
+  }
+
+  if(file.size > 8 * 1024 * 1024){
+    $("receiptFile").value = "";
+    $("receiptStatus").textContent = "File is too large. Maximum size is 8MB.";
+    return;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "application/pdf"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+    $("receiptFile").value = "";
+    $("receiptStatus").textContent = "Please upload a JPG, PNG, WEBP or PDF file.";
+    return;
+  }
+
+  $("receiptStatus").textContent = "Selected: " + file.name + ". Click upload receipt.";
+});
+
+/* Upload receipt to Cloudinary. */
+$("uploadButton").addEventListener("click",async() => {
+  const file = $("receiptFile").files[0];
+
+  if(!file){
+    showToast("Please select your payment receipt.");
+    return;
+  }
+
+  if(
+    CLOUDINARY_CONFIG.cloudName === "YOUR_CLOUDINARY_CLOUD_NAME" ||
+    CLOUDINARY_CONFIG.uploadPreset === "YOUR_UNSIGNED_UPLOAD_PRESET"
+  ){
+    $("receiptStatus").textContent = "Cloudinary has not been configured. Add your cloud name and unsigned upload preset in the code.";
+    return;
+  }
+
+  const button = $("uploadButton");
+  button.disabled = true;
+  button.textContent = "UPLOADING...";
+  $("progress").style.display = "block";
+  $("progressBar").style.width = "25%";
+
+  try {
+    const formData = new FormData();
+    formData.append("file",file);
+    formData.append("upload_preset",CLOUDINARY_CONFIG.uploadPreset);
+    formData.append("folder","vaulte-payment-receipts");
+
+    const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`;
+
+    const response = await fetch(endpoint,{
+      method:"POST",
+      body:formData
+    });
+
+    const result = await response.json();
+
+    if(!response.ok || !result.secure_url){
+      throw new Error(result.error?.message || "Receipt upload failed.");
+    }
+
+    uploadedReceiptUrl = result.secure_url;
+    uploadedReceiptName = file.name;
+
+    $("progressBar").style.width = "100%";
+    $("receiptStatus").textContent = "Receipt uploaded successfully.";
+    $("receiptStatus").style.color = "#8fda9a";
+    button.textContent = "RECEIPT UPLOADED";
+
+    renderSummary();
+
+  } catch(error) {
+    uploadedReceiptUrl = "";
+    $("receiptStatus").textContent = "Upload failed: " + error.message;
+    button.textContent = "TRY AGAIN";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* Check required customer information. */
+function validateCheckout(){
+  const requiredFields = [
+    ["customerName","Enter your full name."],
+    ["customerEmail","Enter your email address."],
+    ["customerPhone","Enter your phone number."],
+    ["customerState","Select your state."],
+    ["customerCity","Enter your city or town."],
+    ["customerAddress","Enter your delivery address."]
+  ];
+
+  for(const [id,message] of requiredFields){
+    const field = $(id);
+    if(!field.value.trim()){
+      field.focus();
+      showToast(message);
+      return false;
+    }
+  }
+
+  if(!$("customerEmail").checkValidity()){
+    $("customerEmail").focus();
+    showToast("Enter a valid email address.");
+    return false;
+  }
+
+  if(!cart.length){
+    showToast("Your shopping bag is empty.");
+    return false;
+  }
+
+  if(!uploadedReceiptUrl){
+    showToast("Upload your payment receipt first.");
+    return false;
+  }
+
+  if(
+    !GOOGLE_SCRIPT_URL ||
+    GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
+  ){
+    showToast("Google Apps Script URL has not been configured.");
+    return false;
+  }
+
+  return true;
+}
+
+/* Submit order details to Google Apps Script. */
+$("submitOrder").addEventListener("click",async() => {
+  if(!validateCheckout()) return;
+
+  const button = $("submitOrder");
+  button.disabled = true;
+  button.textContent = "SUBMITTING ORDER...";
+
+  const subtotal = getSubtotal();
+  const deliveryFee = getDeliveryFee();
+
+  const order = {
+    orderId: "VLT-" + Date.now(),
+    submittedAt: new Date().toISOString(),
+
+    customer: {
+      fullName: $("customerName").value.trim(),
+      email: $("customerEmail").value.trim(),
+      phone: $("customerPhone").value.trim(),
+      whatsapp: $("customerWhatsapp").value.trim(),
+      state: $("customerState").value,
+      city: $("customerCity").value.trim(),
+      address: $("customerAddress").value.trim(),
+      note: $("customerNote").value.trim()
+    },
+
+    items: cart.map(item => ({
+      productId: item.id,
+      productName: item.name,
+      size: item.size,
+      material: item.material,
+      quantity: item.qty,
+      unitPrice: item.price,
+      lineTotal: item.price * item.qty
+    })),
+
+    subtotal,
+    deliveryFee,
+    total: subtotal + deliveryFee,
+    paymentMethod: "Bank Transfer",
+    paymentStatus: "Pending Verification",
+    receiptUrl: uploadedReceiptUrl,
+    receiptFileName: uploadedReceiptName
+  };
+
+  try {
+    /*
+      Your Apps Script must accept this JSON body and write the
+      customer, item, payment and receipt information to Google Sheets.
+
+      no-cors does not allow the browser to inspect the response.
+      A successful fetch therefore does not prove that the Sheet
+      was updated; verify orders in your Google Sheet.
+    */
+    await fetch(GOOGLE_SCRIPT_URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify(order)
+    });
+
+    showToast("Order submitted. Await payment verification.");
+
+    localStorage.removeItem("vaulteCart");
+
+    $("checkoutForm").reset();
+    $("receiptFile").value = "";
+    $("receiptStatus").textContent = "Receipt uploaded and order submitted.";
+    $("progress").style.display = "none";
+    $("progressBar").style.width = "0";
+    uploadedReceiptUrl = "";
+    uploadedReceiptName = "";
+    cart = [];
+
+    renderSummary();
+
+  } catch(error) {
+    showToast("Order submission failed. Please try again.");
+  } finally {
+    button.textContent = "COMPLETE CHECKOUT →";
+    renderSummary();
+  }
+});
+
+renderSummary();
+</script>
+</body>
+</html>
