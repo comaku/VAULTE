@@ -466,7 +466,6 @@ footer{
 
 <script>
 
-  
 /* ==========================================
    VAULTÉ CHECKOUT CONFIGURATION
 ========================================== */
@@ -482,9 +481,9 @@ const CLOUDINARY_CONFIG = {
   uploadPreset: "vaulte_receipts"
 };
 
-/* IMPORTANT: Use the URL from your latest Apps Script deployment. */
+/* Use your latest Apps Script deployment URL. */
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwAbRoQBxw4Mi6xnHT6p_KddIMznIlx5TmWZ17sg9hKI35syERVpkLvigTaICLDTyzU/exec";
+  "https://script.google.com/macros/s/AKfycbwCBkgmW0y9MU9BdD5A-onZFgPt446QgoQcf2xDNWwjccS93khvxp8dgWFTiwFxIzWS/exec";
 
 const DELIVERY_FEES = {
   "Abia":3500,
@@ -527,6 +526,7 @@ const DELIVERY_FEES = {
 };
 
 const $ = id => document.getElementById(id);
+
 const money = value =>
   "₦" + Number(value || 0).toLocaleString("en-NG");
 
@@ -878,7 +878,75 @@ function buildOrder() {
   };
 }
 
-/* Submit order to Google Apps Script. */
+/* Check whether Apps Script has actually saved this order. */
+function checkOrderSaved(orderId) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "__vaulteOrderCheckCallback";
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error(
+        "Timed out while checking the order in Google Sheets."
+      ));
+    }, 10000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+
+      try {
+        delete window[callbackName];
+      } catch (e) {
+        window[callbackName] = undefined;
+      }
+    }
+
+    window[callbackName] = result => {
+      cleanup();
+
+      if (result && result.found === true) {
+        resolve(true);
+      } else {
+        resolve(false);
+      }
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error(
+        "Could not contact the order verification service."
+      ));
+    };
+
+    const url = new URL(GOOGLE_SCRIPT_URL);
+
+    url.searchParams.set("action", "checkOrder");
+    url.searchParams.set("orderId", orderId);
+    url.searchParams.set("callback", callbackName);
+    url.searchParams.set("_", String(Date.now()));
+
+    script.src = url.toString();
+    document.head.appendChild(script);
+  });
+}
+
+async function waitForOrderSaved(orderId) {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const found = await checkOrderSaved(orderId);
+
+    if (found) return true;
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+
+  return false;
+}
+
+/* Submit order and verify it exists in Google Sheets before redirecting. */
 $("submitOrder").addEventListener("click", async () => {
   if (submittingOrder) return;
   if (!validateCheckout()) return;
@@ -893,11 +961,6 @@ $("submitOrder").addEventListener("click", async () => {
   const order = buildOrder();
 
   try {
-    /*
-      Apps Script receives the raw JSON as text/plain.
-      no-cors means the browser cannot read the server response.
-      Therefore, this request cannot prove that the order was saved.
-    */
     await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -908,24 +971,23 @@ $("submitOrder").addEventListener("click", async () => {
       body: JSON.stringify(order)
     });
 
-    /*
-      The request was handed to the browser's network layer.
-      The customer should look out for the confirmation email.
-    */
+    button.textContent = "VERIFYING ORDER...";
+
+    const saved = await waitForOrderSaved(order.orderId);
+
+    if (!saved) {
+      throw new Error(
+        "The order was not confirmed in Google Sheets. Your cart has been kept. Please contact the store before making another payment."
+      );
+    }
+
     sessionStorage.setItem("vaulteLastOrder", order.orderId);
-    sessionStorage.setItem("vaultePendingOrder", order.orderId);
 
-    showToast(
-      "Order request sent. Please check your email for confirmation."
-    );
-
-    button.textContent = "REQUEST SENT";
-
-    /*
-      Do not describe this as verified until Apps Script has
-      successfully saved the order and sent the confirmation.
-    */
     localStorage.removeItem("vaulteCart");
+
+    showToast("Your order has been received successfully.");
+
+    button.textContent = "ORDER RECEIVED";
 
     setTimeout(() => {
       window.location.href = "index.html";
@@ -935,7 +997,8 @@ $("submitOrder").addEventListener("click", async () => {
     console.error("VAULTÉ checkout error:", error);
 
     showToast(
-      "Unable to send your order. Please check your connection and try again."
+      error.message ||
+      "Unable to confirm your order. Please try again."
     );
 
     button.disabled = false;
