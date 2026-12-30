@@ -465,30 +465,24 @@ footer{
 <div class="toast" id="toast"></div>
 
 <script>
+
 /* ==========================================
    VAULTÉ CHECKOUT CONFIGURATION
 ========================================== */
 
-/* Replace these with your real bank details. */
 const PAYMENT_DETAILS = {
   bankName: "ADD YOUR BANK NAME",
   accountName: "FORUN EBITIMI",
   accountNumber: "8109140295"
 };
 
-/* Cloudinary unsigned upload configuration. */
 const CLOUDINARY_CONFIG = {
   cloudName: "qzvhx6nc",
   uploadPreset: "vaulte_receipts"
 };
 
-/* Paste your deployed Google Apps Script Web App URL here. */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyoCE-k9SGYDn0NkW3vUR3fC33x3MJcExDkCi6Ok6Pdzn883CZbkEvgbf7Un4-SsNEm/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQ0bJ40LONoHJqIDXmeYTgfQwSSMW7tEkROAdFNTDgZr65I4I9DP42tz83GHAJSKnM/exec";
 
-/*
-  EDIT THESE SAMPLE DELIVERY FEES BEFORE LAUNCH.
-  Values are illustrative and are not verified courier quotations.
-*/
 const DELIVERY_FEES = {
   "Abia":3500,
   "Adamawa":6500,
@@ -536,7 +530,6 @@ let cart = [];
 let uploadedReceiptUrl = "";
 let uploadedReceiptName = "";
 
-/* Read the cart passed by the shop page. */
 try {
   cart = JSON.parse(localStorage.getItem("vaulteCart") || "[]");
   if (!Array.isArray(cart)) cart = [];
@@ -544,7 +537,6 @@ try {
   cart = [];
 }
 
-/* Normalize and validate cart item values. */
 cart = cart.map(item => ({
   id: item.id || "",
   name: item.name || item.productName || "VAULTÉ Product",
@@ -553,9 +545,15 @@ cart = cart.map(item => ({
   qty: Math.max(1, Number(item.qty || item.quantity || 1)),
   image: item.image || "",
   material: item.material || ""
-})).filter(item => item.price >= 0);
+})).filter(item =>
+  Number.isFinite(item.price) &&
+  item.price >= 0 &&
+  Number.isInteger(item.qty) &&
+  item.qty >= 1
+);
 
-/* Populate states. */
+/* POPULATE STATES */
+
 Object.keys(DELIVERY_FEES).sort().forEach(state => {
   const option = document.createElement("option");
   option.value = state;
@@ -563,58 +561,100 @@ Object.keys(DELIVERY_FEES).sort().forEach(state => {
   $("customerState").appendChild(option);
 });
 
-/* Show bank details. */
+/* BANK DETAILS */
+
 $("bankName").textContent = PAYMENT_DETAILS.bankName;
 $("accountName").textContent = PAYMENT_DETAILS.accountName;
 $("accountNumber").textContent = PAYMENT_DETAILS.accountNumber;
 $("year").textContent = new Date().getFullYear();
 
-function getSubtotal(){
-  return cart.reduce((sum,item) => sum + item.price * item.qty, 0);
+function getSubtotal() {
+  return cart.reduce((sum,item) =>
+    sum + item.price * item.qty, 0
+  );
 }
 
-function getDeliveryFee(){
+function getDeliveryFee() {
   const state = $("customerState").value;
+
   return Object.prototype.hasOwnProperty.call(DELIVERY_FEES,state)
-    ? DELIVERY_FEES[state] : null;
+    ? DELIVERY_FEES[state]
+    : null;
 }
 
-function showToast(message){
+function showToast(message) {
   $("toast").textContent = message;
   $("toast").classList.add("show");
-  setTimeout(() => $("toast").classList.remove("show"),3000);
+
+  setTimeout(() =>
+    $("toast").classList.remove("show"), 3000
+  );
 }
 
-function renderSummary(){
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* RENDER ORDER SUMMARY */
+
+function renderSummary() {
+
   const subtotal = getSubtotal();
   const deliveryFee = getDeliveryFee();
-  const total = subtotal + (deliveryFee === null ? 0 : deliveryFee);
 
-  if(!cart.length){
-    $("orderItems").innerHTML = '<div class="empty">Your shopping bag is empty. Return to the shop to add products.</div>';
+  const total = subtotal +
+    (deliveryFee === null ? 0 : deliveryFee);
+
+  if (!cart.length) {
+
+    $("orderItems").innerHTML =
+      '<div class="empty">Your shopping bag is empty. Return to the shop to add products.</div>';
+
   } else {
+
     $("orderItems").innerHTML = cart.map(item => `
       <div class="order-item">
-        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}"
-          onerror="this.style.visibility='hidden'">
+
+        <img src="${escapeHTML(item.image)}"
+             alt="${escapeHTML(item.name)}"
+             onerror="this.style.visibility='hidden'">
+
         <div>
           <strong>${escapeHTML(item.name)}</strong>
           <small>Size: ${escapeHTML(item.size)} · Qty: ${item.qty}</small>
           <small>${escapeHTML(item.material)}</small>
         </div>
+
         <b>${money(item.price * item.qty)}</b>
+
       </div>
     `).join("");
+
   }
 
   $("subtotal").textContent = money(subtotal);
-  $("delivery").textContent = deliveryFee === null ? "Select state" : money(deliveryFee);
-  $("total").textContent = deliveryFee === null ? "Select state" : money(total);
-  $("transferAmount").textContent = deliveryFee === null
-    ? money(subtotal) + " + delivery"
-    : money(total);
 
-  $("submitOrder").disabled = !cart.length || deliveryFee === null || !uploadedReceiptUrl;
+  $("delivery").textContent =
+    deliveryFee === null ? "Select state" : money(deliveryFee);
+
+  $("total").textContent =
+    deliveryFee === null ? "Select state" : money(total);
+
+  $("transferAmount").textContent =
+    deliveryFee === null
+      ? money(subtotal) + " + delivery"
+      : money(total);
+
+  $("submitOrder").disabled =
+    !cart.length ||
+    deliveryFee === null ||
+    !uploadedReceiptUrl;
 
   $("submitHint").textContent = !cart.length
     ? "Your shopping bag is empty."
@@ -625,49 +665,67 @@ function renderSummary(){
         : "Your receipt is uploaded. You can now submit your order.";
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
+/* STATE CHANGE */
 
 $("customerState").addEventListener("change",() => {
+
   uploadedReceiptUrl = "";
   uploadedReceiptName = "";
+
   $("receiptFile").value = "";
-  $("receiptStatus").textContent = "Delivery fee changed. Please upload a receipt for the updated total.";
+
+  $("receiptStatus").textContent =
+    "Delivery fee changed. Please upload a receipt for the updated total.";
+
   $("uploadButton").textContent = "UPLOAD RECEIPT";
+
   renderSummary();
 });
+
+/* COPY ACCOUNT NUMBER */
 
 $("copyAccount").addEventListener("click",async() => {
+
   try {
-    await navigator.clipboard.writeText(PAYMENT_DETAILS.accountNumber);
+
+    await navigator.clipboard.writeText(
+      PAYMENT_DETAILS.accountNumber
+    );
+
     showToast("Account number copied.");
+
   } catch(error) {
+
     showToast("Please copy the account number manually.");
+
   }
+
 });
 
-/* Validate selected receipt. */
+/* RECEIPT VALIDATION */
+
 $("receiptFile").addEventListener("change",() => {
+
   const file = $("receiptFile").files[0];
+
   uploadedReceiptUrl = "";
   uploadedReceiptName = "";
+
   renderSummary();
 
-  if(!file){
-    $("receiptStatus").textContent = "Select your payment receipt.";
+  if (!file) {
+    $("receiptStatus").textContent =
+      "Select your payment receipt.";
     return;
   }
 
-  if(file.size > 8 * 1024 * 1024){
+  if (file.size > 8 * 1024 * 1024) {
+
     $("receiptFile").value = "";
-    $("receiptStatus").textContent = "File is too large. Maximum size is 8MB.";
+
+    $("receiptStatus").textContent =
+      "File is too large. Maximum size is 8MB.";
+
     return;
   }
 
@@ -678,45 +736,50 @@ $("receiptFile").addEventListener("change",() => {
     "application/pdf"
   ];
 
-  if(!allowedTypes.includes(file.type)){
+  if (!allowedTypes.includes(file.type)) {
+
     $("receiptFile").value = "";
-    $("receiptStatus").textContent = "Please upload a JPG, PNG, WEBP or PDF file.";
+
+    $("receiptStatus").textContent =
+      "Please upload a JPG, PNG, WEBP or PDF file.";
+
     return;
   }
 
-  $("receiptStatus").textContent = "Selected: " + file.name + ". Click upload receipt.";
+  $("receiptStatus").textContent =
+    "Selected: " + file.name + ". Click upload receipt.";
+
 });
 
-/* Upload receipt to Cloudinary. */
+/* CLOUDINARY RECEIPT UPLOAD */
+
 $("uploadButton").addEventListener("click",async() => {
+
   const file = $("receiptFile").files[0];
 
-  if(!file){
+  if (!file) {
     showToast("Please select your payment receipt.");
     return;
   }
 
-  if(
-    CLOUDINARY_CONFIG.cloudName === "YOUR_CLOUDINARY_CLOUD_NAME" ||
-    CLOUDINARY_CONFIG.uploadPreset === "YOUR_UNSIGNED_UPLOAD_PRESET"
-  ){
-    $("receiptStatus").textContent = "Cloudinary has not been configured. Add your cloud name and unsigned upload preset in the code.";
-    return;
-  }
-
   const button = $("uploadButton");
+
   button.disabled = true;
   button.textContent = "UPLOADING...";
+
   $("progress").style.display = "block";
   $("progressBar").style.width = "25%";
 
   try {
+
     const formData = new FormData();
+
     formData.append("file",file);
     formData.append("upload_preset",CLOUDINARY_CONFIG.uploadPreset);
     formData.append("folder","vaulte-payment-receipts");
 
-    const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`;
+    const endpoint =
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`;
 
     const response = await fetch(endpoint,{
       method:"POST",
@@ -725,31 +788,47 @@ $("uploadButton").addEventListener("click",async() => {
 
     const result = await response.json();
 
-    if(!response.ok || !result.secure_url){
-      throw new Error(result.error?.message || "Receipt upload failed.");
+    if (!response.ok || !result.secure_url) {
+      throw new Error(
+        result.error?.message || "Receipt upload failed."
+      );
     }
 
     uploadedReceiptUrl = result.secure_url;
     uploadedReceiptName = file.name;
 
     $("progressBar").style.width = "100%";
-    $("receiptStatus").textContent = "Receipt uploaded successfully.";
+
+    $("receiptStatus").textContent =
+      "Receipt uploaded successfully.";
+
     $("receiptStatus").style.color = "#8fda9a";
+
     button.textContent = "RECEIPT UPLOADED";
 
     renderSummary();
 
   } catch(error) {
+
     uploadedReceiptUrl = "";
-    $("receiptStatus").textContent = "Upload failed: " + error.message;
+
+    $("receiptStatus").textContent =
+      "Upload failed: " + error.message;
+
     button.textContent = "TRY AGAIN";
+
   } finally {
+
     button.disabled = false;
+
   }
+
 });
 
-/* Check required customer information. */
-function validateCheckout(){
+/* CHECKOUT VALIDATION */
+
+function validateCheckout() {
+
   const requiredFields = [
     ["customerName","Enter your full name."],
     ["customerEmail","Enter your email address."],
@@ -759,46 +838,50 @@ function validateCheckout(){
     ["customerAddress","Enter your delivery address."]
   ];
 
-  for(const [id,message] of requiredFields){
+  for (const [id,message] of requiredFields) {
+
     const field = $(id);
-    if(!field.value.trim()){
+
+    if (!field.value.trim()) {
+
       field.focus();
       showToast(message);
+
       return false;
     }
+
   }
 
-  if(!$("customerEmail").checkValidity()){
+  if (!$("customerEmail").checkValidity()) {
+
     $("customerEmail").focus();
+
     showToast("Enter a valid email address.");
+
     return false;
   }
 
-  if(!cart.length){
+  if (!cart.length) {
     showToast("Your shopping bag is empty.");
     return false;
   }
 
-  if(!uploadedReceiptUrl){
+  if (!uploadedReceiptUrl) {
     showToast("Upload your payment receipt first.");
     return false;
   }
 
-  if(
-    !GOOGLE_SCRIPT_URL ||
-    GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
-  ){
-    showToast("Google Apps Script URL has not been configured.");
+  if (!GOOGLE_SCRIPT_URL) {
+    showToast("Google Apps Script URL is missing.");
     return false;
   }
 
   return true;
 }
 
+/* SUBMIT ORDER */
 
-/* SUBMIT ORDER AND RETURN TO SHOP */
-
-$("submitOrder").addEventListener("click", async () => {
+$("submitOrder").addEventListener("click",async() => {
 
   if (!validateCheckout()) return;
 
@@ -811,11 +894,13 @@ $("submitOrder").addEventListener("click", async () => {
   const deliveryFee = getDeliveryFee();
 
   const order = {
+
     orderId: "VLT-" + Date.now(),
 
     submittedAt: new Date().toISOString(),
 
     customer: {
+
       fullName: $("customerName").value.trim(),
       email: $("customerEmail").value.trim(),
       phone: $("customerPhone").value.trim(),
@@ -824,9 +909,11 @@ $("submitOrder").addEventListener("click", async () => {
       city: $("customerCity").value.trim(),
       address: $("customerAddress").value.trim(),
       note: $("customerNote").value.trim()
+
     },
 
     items: cart.map(item => ({
+
       productId: item.id,
       productName: item.name,
       size: item.size,
@@ -834,6 +921,7 @@ $("submitOrder").addEventListener("click", async () => {
       quantity: item.qty,
       unitPrice: item.price,
       lineTotal: item.price * item.qty
+
     })),
 
     subtotal: subtotal,
@@ -845,11 +933,18 @@ $("submitOrder").addEventListener("click", async () => {
 
     receiptUrl: uploadedReceiptUrl,
     receiptFileName: uploadedReceiptName
+
   };
 
   try {
 
-    const response = await fetch(GOOGLE_SCRIPT_URL, {
+    /*
+      Google Apps Script receives this POST request.
+      no-cors allows the browser to send the request,
+      but does not allow it to read the response.
+    */
+
+    await fetch(GOOGLE_SCRIPT_URL,{
       method: "POST",
       mode: "no-cors",
       headers: {
@@ -859,17 +954,17 @@ $("submitOrder").addEventListener("click", async () => {
     });
 
     /*
-      no-cors returns an opaque response.
-      It cannot confirm that the server saved the order.
-      Redirect only after the request has completed.
+      IMPORTANT:
+      This confirms the browser request completed,
+      not that Google Sheets independently confirmed
+      the order was saved. Check Apps Script Executions
+      and the spreadsheet when testing.
     */
 
-    showToast("Your order has been submitted.");
+    showToast("Order request sent. Redirecting...");
 
-    // Prevent the old cart from appearing when returning.
     localStorage.removeItem("vaulteCart");
 
-    // Save a temporary order reference for the shop page.
     sessionStorage.setItem(
       "vaulteLastOrder",
       order.orderId
@@ -877,26 +972,28 @@ $("submitOrder").addEventListener("click", async () => {
 
     button.textContent = "ORDER SUBMITTED";
 
-    // Return customer to homepage.
     setTimeout(() => {
       window.location.href = "index.html";
-    }, 1200);
+    },1200);
 
-  } catch (error) {
+  } catch(error) {
 
-    console.error("Checkout error:", error);
+    console.error("Checkout error:",error);
 
-    showToast("Unable to submit your order. Please try again.");
+    showToast(
+      "Unable to send your order. Please try again."
+    );
 
     button.disabled = false;
+
     button.textContent = "COMPLETE CHECKOUT →";
 
   }
 
 });
 
-
 renderSummary();
+
 </script>
 </body>
 </html>
