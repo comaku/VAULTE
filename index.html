@@ -88,9 +88,9 @@ padding:3px 7px;font-weight:800;margin-left:5px;
 }
 .menu-toggle{display:none}
 
-/* HERO SLIDER */
+/* HERO */
 .hero{height:590px;position:relative;overflow:hidden;background:#17130b}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
 .slide.active{opacity:1}
 .slide img{height:100%;width:100%;object-fit:cover}
 .slide:after{
@@ -137,7 +137,7 @@ border-bottom:1px solid var(--line);border-top:1px solid var(--line);
 .trust-item strong{font:700 12px Manrope;color:var(--gold2);letter-spacing:1px}
 .trust-item p{font-size:10px;color:var(--muted);margin-top:6px}
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 .container{max-width:1300px;margin:auto;padding:75px 5%}
 .section-heading{
 display:flex;justify-content:space-between;align-items:end;
@@ -188,26 +188,62 @@ font-size:10px;letter-spacing:1px;text-transform:uppercase;
 .category-tabs button.active,.category-tabs button:hover{
 background:var(--gold);color:#171108;border-color:var(--gold);
 }
+
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .product-card{
 background:var(--panel);border:1px solid rgba(213,168,63,.15);
 transition:.3s;overflow:hidden;
 }
 .product-card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.product-image{height:300px;position:relative;overflow:hidden;background:#211f19}
-.product-image img{height:100%;transition:.6s}
-.product-card:hover .product-image img{transform:scale(1.06)}
+
+/* PRODUCT IMAGE GALLERY */
+.product-image{
+height:300px;position:relative;overflow:hidden;background:#211f19;
+}
+.product-image>img{height:100%;transition:.6s}
+.product-card:hover .product-image>img{transform:scale(1.04)}
 .product-tag{
 position:absolute;top:13px;left:13px;background:var(--gold);
 color:#171108;padding:7px 10px;font-size:9px;
-font-weight:800;letter-spacing:1px;
+font-weight:800;letter-spacing:1px;z-index:2;
 }
+.product-gallery-thumbs{
+display:flex;gap:7px;padding:9px 10px 0;background:var(--panel);
+}
+.product-thumb{
+width:54px;height:52px;padding:2px;background:#090908;
+border:1px solid var(--line);opacity:.65;cursor:pointer;flex:0 0 auto;
+}
+.product-thumb img{width:100%;height:100%;object-fit:cover}
+.product-thumb.active,.product-thumb:hover{
+opacity:1;border:1px solid var(--gold);
+}
+
+/* PRODUCT DETAILS */
 .product-details{padding:18px}
 .product-details h3{font:700 15px Manrope;margin-bottom:7px}
 .product-material{font-size:11px;color:var(--muted);margin-bottom:12px}
 .product-price{font-size:18px;font-weight:800;color:var(--gold2)}
-.product-price small{font-size:10px;color:var(--muted);font-weight:400}
-.product-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+
+/* STOCK INDICATORS */
+.stock-status{
+display:inline-flex;align-items:center;gap:6px;
+margin:0 0 12px;padding:6px 9px;border-radius:2px;
+font-size:10px;font-weight:800;letter-spacing:.6px;
+}
+.stock-status.in-stock{
+background:rgba(37,190,105,.13);color:#54dc91;
+border:1px solid rgba(37,190,105,.35);
+}
+.stock-status.low-stock,.stock-status.out-stock{
+background:rgba(235,65,65,.13);color:#ff7777;
+border:1px solid rgba(235,65,65,.38);
+}
+.stock-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+.product-options{
+display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px;
+}
 .product-options select,.product-options input{
 width:100%;padding:11px 8px;background:#090908;color:white;
 border:1px solid var(--line);font-size:11px;outline:none;min-width:0;
@@ -218,7 +254,8 @@ border:1px solid var(--gold);color:var(--gold2);
 font-size:10px;font-weight:800;letter-spacing:2px;
 text-transform:uppercase;transition:.2s;
 }
-.add-cart:hover{background:var(--gold);color:#171108}
+.add-cart:hover:not(:disabled){background:var(--gold);color:#171108}
+.add-cart:disabled{opacity:.4;cursor:not-allowed;border-color:#777;color:#aaa}
 .no-products{grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)}
 
 /* FEATURE BANNER */
@@ -276,7 +313,7 @@ border-radius:50px;font-weight:800;font-size:12px;
 box-shadow:0 5px 25px #0009;
 }
 
-/* CART DRAWER */
+/* CART */
 .overlay{
 position:fixed;inset:0;background:#000b;z-index:200;
 opacity:0;visibility:hidden;transition:.3s;
@@ -309,6 +346,7 @@ gap:13px;padding:15px 0;border-bottom:1px solid #ffffff13;
 width:24px;height:24px;background:#28251c;
 border:1px solid var(--line);color:var(--gold2);
 }
+.qty-controls button:disabled{opacity:.35;cursor:not-allowed}
 .remove-item{background:none;border:0;color:#bd9e65;font-size:10px}
 .cart-footer{padding:20px 22px;border-top:1px solid var(--line)}
 .cart-total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:15px}
@@ -361,6 +399,8 @@ align-items:flex-start;border-bottom:1px solid var(--line);
 .product-options{grid-template-columns:1fr}
 .product-options select,.product-options input{padding:9px}
 .add-cart{font-size:9px;padding:11px 5px}
+.product-gallery-thumbs{gap:5px;padding:7px 7px 0}
+.product-thumb{width:43px;height:42px}
 .filter-bar input{flex-basis:100%}
 .filter-bar select{flex:1;min-width:0}
 .feature-banner{padding:30px 20px;min-height:200px}
@@ -377,264 +417,244 @@ align-items:flex-start;border-bottom:1px solid var(--line);
 <body class="loading">
 
 <div class="preloader" id="preloader">
-  <div class="loader-content">
-    <div class="loader-logo">VAULT<span>É</span></div>
-    <div class="loader-tag">SHOP • STYLE • LIVE BETTER</div>
-    <div class="loader-line"></div>
-    <div class="loader-small">CURATING YOUR EVERYDAY STYLE</div>
-  </div>
+<div class="loader-content">
+<div class="loader-logo">VAULT<span>É</span></div>
+<div class="loader-tag">SHOP • STYLE • LIVE BETTER</div>
+<div class="loader-line"></div>
+<div class="loader-small">CURATING YOUR EVERYDAY STYLE</div>
+</div>
 </div>
 
 <div class="announcement">WELCOME TO VAULTÉ — SHOP • STYLE • LIVE BETTER</div>
 
 <header>
 <nav class="nav">
-  <a href="#" class="brand">VAULTÉ
-    <small>SHOP • STYLE • LIVE BETTER</small>
-  </a>
+<a href="#" class="brand">VAULTÉ
+<small>SHOP • STYLE • LIVE BETTER</small></a>
 
-  <div class="nav-links" id="navLinks">
-    <a href="#">Home</a>
-    <a href="#collections">Collections</a>
-    <a href="#shop">Shop All</a>
-    <a href="#shop" data-category-link="T-Shirts">T-Shirts</a>
-    <a href="#shop" data-category-link="Joggers">Joggers</a>
-    <a href="#shop" data-category-link="Shoes">Shoes</a>
-    <a href="#contact">Contact</a>
-  </div>
+<div class="nav-links" id="navLinks">
+<a href="#">Home</a>
+<a href="#collections">Collections</a>
+<a href="#shop">Shop All</a>
+<a href="#shop" data-category-link="T-Shirts">T-Shirts</a>
+<a href="#shop" data-category-link="Joggers">Joggers</a>
+<a href="#shop" data-category-link="Shoes">Shoes</a>
+<a href="#contact">Contact</a>
+</div>
 
-  <div class="nav-actions">
-    <button class="nav-btn menu-toggle" id="menuToggle">☰</button>
-    <button class="nav-btn" id="openCart">
-      BAG <span class="cart-number" id="cartCount">0</span>
-    </button>
-  </div>
+<div class="nav-actions">
+<button class="nav-btn menu-toggle" id="menuToggle">☰</button>
+<button class="nav-btn" id="openCart">
+BAG <span class="cart-number" id="cartCount">0</span>
+</button>
+</div>
 </nav>
 </header>
 
 <section class="hero">
-  <div class="slide active">
-    <img src="m.jpg" alt="Fashion model wearing casual essentials">
-    <div class="hero-content">
-      <div class="eyebrow">THE VAULTÉ COLLECTION / 001</div>
-      <h1>Elevate Your<br><span>Everyday.</span></h1>
-      <p>Discover premium everyday essentials. Clean silhouettes, versatile pieces and effortless style. Welcome to a better way to dress.</p>
-      <a href="#shop" class="gold-btn">Shop the collection ↗</a>
-    </div>
-  </div>
+<div class="slide active">
+<img src="m.jpg" alt="Fashion model">
+<div class="hero-content">
+<div class="eyebrow">THE VAULTÉ COLLECTION / 001</div>
+<h1>Elevate Your<br><span>Everyday.</span></h1>
+<p>Discover premium everyday essentials. Clean silhouettes, versatile pieces and effortless style. Welcome to a better way to dress.</p>
+<a href="#shop" class="gold-btn">Shop the collection ↗</a>
+</div>
+</div>
 
-  <div class="slide">
-    <img src="m1.jpg" alt="Fashion lifestyle models">
-    <div class="hero-content">
-      <div class="eyebrow">THE ART OF EVERYDAY STYLE</div>
-      <h1>Simple Looks.<br><span>Strong Presence.</span></h1>
-      <p>From everyday T-shirts to stylish joggers and footwear, find the pieces that make your style yours.</p>
-      <a href="#shop" class="gold-btn">Explore VAULTÉ ↗</a>
-    </div>
-  </div>
+<div class="slide">
+<img src="m1.jpg" alt="Fashion lifestyle models">
+<div class="hero-content">
+<div class="eyebrow">THE ART OF EVERYDAY STYLE</div>
+<h1>Simple Looks.<br><span>Strong Presence.</span></h1>
+<p>From everyday T-shirts to stylish joggers and footwear, find the pieces that make your style yours.</p>
+<a href="#shop" class="gold-btn">Explore VAULTÉ ↗</a>
+</div>
+</div>
 
-  <div class="slide">
-    <img src="m3.jpg" alt="Fashion editorial model">
-    <div class="hero-content">
-      <div class="eyebrow">SHOP • STYLE • LIVE BETTER</div>
-      <h1>Own Your<br><span>Everyday.</span></h1>
-      <p>Build your wardrobe with timeless essentials selected for comfort, versatility and style.</p>
-      <a href="#collections" class="gold-btn">Discover Collections ↗</a>
-    </div>
-  </div>
+<div class="slide">
+<img src="m3.jpg" alt="Fashion editorial model">
+<div class="hero-content">
+<div class="eyebrow">SHOP • STYLE • LIVE BETTER</div>
+<h1>Own Your<br><span>Everyday.</span></h1>
+<p>Build your wardrobe with timeless essentials selected for comfort, versatility and style.</p>
+<a href="#collections" class="gold-btn">Discover Collections ↗</a>
+</div>
+</div>
 
-  <div class="slider-controls">
-    <button id="previousSlide">←</button>
-    <span class="slide-indicator" id="slideNumber">01 / 03</span>
-    <button id="nextSlide">→</button>
-  </div>
+<div class="slider-controls">
+<button id="previousSlide">←</button>
+<span class="slide-indicator" id="slideNumber">01 / 03</span>
+<button id="nextSlide">→</button>
+</div>
 </section>
 
 <div class="trust-strip">
-  <div class="trust-item">
-    <strong>EVERYDAY ESSENTIALS</strong>
-    <p>Style made simple</p>
-  </div>
-  <div class="trust-item">
-    <strong>YOUR FIT, YOUR WAY</strong>
-    <p>Multiple sizes and options</p>
-  </div>
-  <div class="trust-item">
-    <strong>SHOP WITH EASE</strong>
-    <p>Easy ordering and checkout</p>
-  </div>
+<div class="trust-item"><strong>EVERYDAY ESSENTIALS</strong><p>Style made simple</p></div>
+<div class="trust-item"><strong>YOUR FIT, YOUR WAY</strong><p>Multiple sizes and options</p></div>
+<div class="trust-item"><strong>SHOP WITH EASE</strong><p>Easy ordering and checkout</p></div>
 </div>
 
 <section class="container" id="collections">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">EXPLORE VAULTÉ</div>
-      <h2>Shop by <span class="gold-text">Collection.</span></h2>
-    </div>
-    <p>Find your next favourite piece. Explore our collections and discover essentials for every occasion.</p>
-  </div>
+<div class="section-heading">
+<div>
+<div class="eyebrow">EXPLORE VAULTÉ</div>
+<h2>Shop by <span class="gold-text">Collection.</span></h2>
+</div>
+<p>Find your next favourite piece. Explore our collections and discover essentials for every occasion.</p>
+</div>
 
-  <div class="category-grid">
-    <div class="category-card" data-jump="T-Shirts">
-      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Plain T-shirts">
-      <div class="category-info">
-        <small>01 / ESSENTIALS</small>
-        <h3>Plain T-Shirts</h3>
-        <span>Discover the collection ↗</span>
-      </div>
-    </div>
+<div class="category-grid">
+<div class="category-card" data-jump="T-Shirts">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Plain T-shirts">
+<div class="category-info"><small>01 / ESSENTIALS</small><h3>Plain T-Shirts</h3><span>Discover the collection ↗</span></div>
+</div>
 
-    <div class="category-card" data-jump="Joggers">
-      <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=85" alt="Joggers">
-      <div class="category-info">
-        <small>02 / COMFORT</small>
-        <h3>Joggers</h3>
-        <span>Discover the collection ↗</span>
-      </div>
-    </div>
+<div class="category-card" data-jump="Joggers">
+<img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=85" alt="Joggers">
+<div class="category-info"><small>02 / COMFORT</small><h3>Joggers</h3><span>Discover the collection ↗</span></div>
+</div>
 
-    <div class="category-card" data-jump="Shoes">
-      <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85" alt="Shoes">
-      <div class="category-info">
-        <small>03 / FOOTWEAR</small>
-        <h3>Shoes</h3>
-        <span>Discover the collection ↗</span>
-      </div>
-    </div>
-  </div>
+<div class="category-card" data-jump="Shoes">
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85" alt="Shoes">
+<div class="category-info"><small>03 / FOOTWEAR</small><h3>Shoes</h3><span>Discover the collection ↗</span></div>
+</div>
+</div>
 </section>
 
 <section class="shop-section" id="shop">
 <div class="container">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">THE VAULTÉ STORE</div>
-      <h2>Find Your <span class="gold-text">Perfect Fit.</span></h2>
-    </div>
-    <p>Choose your preferred material, select your size and add your favourite pieces to your shopping bag.</p>
-  </div>
 
-  <div class="category-tabs">
-    <button class="active" data-filter="All">All Products</button>
-    <button data-filter="T-Shirts">T-Shirts</button>
-    <button data-filter="Joggers">Joggers</button>
-    <button data-filter="Shoes">Shoes</button>
-    <button data-filter="Jorts">Jorts</button>
-  </div>
+<div class="section-heading">
+<div>
+<div class="eyebrow">THE VAULTÉ STORE</div>
+<h2>Find Your <span class="gold-text">Perfect Fit.</span></h2>
+</div>
+<p>Choose your preferred material, select your size and add your favourite pieces to your shopping bag.</p>
+</div>
 
-  <div class="filter-bar">
-    <input type="search" id="searchProducts" placeholder="Search for a product...">
+<div class="category-tabs">
+<button class="active" data-filter="All">All Products</button>
+<button data-filter="T-Shirts">T-Shirts</button>
+<button data-filter="Joggers">Joggers</button>
+<button data-filter="Shoes">Shoes</button>
+<button data-filter="Jorts">Jorts</button>
+</div>
 
-    <select id="materialFilter">
-      <option value="All">All Materials</option>
-      <option value="100% Cotton">100% Cotton</option>
-      <option value="Polyester">Polyester</option>
-      <option value="Cotton Blend">Cotton Blend</option>
-      <option value="Canvas">Canvas</option>
-      <option value="Leather">Leather</option>
-    </select>
+<div class="filter-bar">
+<input type="search" id="searchProducts" placeholder="Search for a product...">
 
-    <select id="sortProducts">
-      <option value="default">Sort Products</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-      <option value="az">Name: A to Z</option>
-    </select>
-  </div>
+<select id="materialFilter">
+<option value="All">All Materials</option>
+<option value="100% Cotton">100% Cotton</option>
+<option value="Polyester">Polyester</option>
+<option value="Cotton Blend">Cotton Blend</option>
+<option value="Canvas">Canvas</option>
+<option value="Leather">Leather</option>
+</select>
 
-  <div class="product-grid" id="productGrid"></div>
+<select id="sortProducts">
+<option value="default">Sort Products</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="az">Name: A to Z</option>
+</select>
+</div>
 
-  <div class="feature-banner">
-    <div>
-      <div class="eyebrow">THE VAULTÉ EXPERIENCE</div>
-      <h2>Style is in the <span class="gold-text">Details.</span></h2>
-      <p>Everyday essentials. Timeless choices. A wardrobe that speaks for itself.</p>
-      <a href="#shop" class="gold-btn" style="margin-top:20px">Shop Now ↗</a>
-    </div>
-    <div class="feature-mark">V.</div>
-  </div>
+<div class="product-grid" id="productGrid"></div>
+
+<div class="feature-banner">
+<div>
+<div class="eyebrow">THE VAULTÉ EXPERIENCE</div>
+<h2>Style is in the <span class="gold-text">Details.</span></h2>
+<p>Everyday essentials. Timeless choices. A wardrobe that speaks for itself.</p>
+<a href="#shop" class="gold-btn" style="margin-top:20px">Shop Now ↗</a>
+</div>
+<div class="feature-mark">V.</div>
+</div>
+
 </div>
 </section>
 
 <section class="contact-section" id="contact">
-  <div class="contact-content">
-    <div>
-      <div class="eyebrow">WE ARE HERE FOR YOU</div>
-      <h2>Let's Talk <span class="gold-text">Style.</span></h2>
-      <p>Need assistance with your order, sizes or product availability? Get in touch with us.</p>
-    </div>
-    <div class="contact-buttons">
-      <a class="gold-btn" href="https://wa.me/2348109140295" target="_blank">WhatsApp Us ↗</a>
-      <a class="outline-btn" href="mailto:Solevaultng@gmail.com">Send an Email</a>
-    </div>
-  </div>
+<div class="contact-content">
+<div>
+<div class="eyebrow">WE ARE HERE FOR YOU</div>
+<h2>Let's Talk <span class="gold-text">Style.</span></h2>
+<p>Need assistance with your order, sizes or product availability? Get in touch with us.</p>
+</div>
+<div class="contact-buttons">
+<a class="gold-btn" href="https://wa.me/2348109140295" target="_blank">WhatsApp Us ↗</a>
+<a class="outline-btn" href="mailto:Solevaultng@gmail.com">Send an Email</a>
+</div>
+</div>
 </section>
 
 <footer>
-  <div class="footer-main">
-    <div class="footer-column">
-      <div class="footer-brand">VAULTÉ
-        <small>SHOP • STYLE • LIVE BETTER</small>
-      </div>
-      <p style="margin-top:18px">
-        Your destination for everyday fashion essentials.
-        Explore T-shirts, joggers and footwear with VAULTÉ.
-      </p>
-    </div>
+<div class="footer-main">
+<div class="footer-column">
+<div class="footer-brand">VAULTÉ
+<small>SHOP • STYLE • LIVE BETTER</small>
+</div>
+<p style="margin-top:18px">
+Your destination for everyday fashion essentials.
+Explore T-shirts, joggers and footwear with VAULTÉ.
+</p>
+</div>
 
-    <div class="footer-column">
-      <h4>SHOP</h4>
-      <a href="#shop" data-category-link="T-Shirts">Plain T-Shirts</a>
-      <a href="#shop" data-category-link="Joggers">Joggers</a>
-      <a href="#shop" data-category-link="Shoes">Shoes</a>
-      <a href="#collections">Collections</a>
-    </div>
+<div class="footer-column">
+<h4>SHOP</h4>
+<a href="#shop" data-category-link="T-Shirts">Plain T-Shirts</a>
+<a href="#shop" data-category-link="Joggers">Joggers</a>
+<a href="#shop" data-category-link="Shoes">Shoes</a>
+<a href="#collections">Collections</a>
+</div>
 
-    <div class="footer-column">
-      <h4>CONTACT US</h4>
-      <a href="mailto:Solevaultng@gmail.com">Solevaultng@gmail.com</a>
-      <a href="tel:08109140295">08109140295</a>
-      <a href="https://wa.me/2348109140295" target="_blank">WhatsApp</a>
-    </div>
+<div class="footer-column">
+<h4>CONTACT US</h4>
+<a href="mailto:Solevaultng@gmail.com">Solevaultng@gmail.com</a>
+<a href="tel:08109140295">08109140295</a>
+<a href="https://wa.me/2348109140295" target="_blank">WhatsApp</a>
+</div>
 
-    <div class="footer-column">
-      <h4>FOLLOW VAULTÉ</h4>
-      <a href="https://instagram.com/solevaultng" target="_blank">Instagram @Solevaultng ↗</a>
-      <a href="https://wa.me/2348109140295" target="_blank">Chat with us ↗</a>
-      <a href="#contact">Customer Support</a>
-    </div>
-  </div>
+<div class="footer-column">
+<h4>FOLLOW VAULTÉ</h4>
+<a href="https://instagram.com/solevaultng" target="_blank">Instagram @Solevaultng ↗</a>
+<a href="https://wa.me/2348109140295" target="_blank">Chat with us ↗</a>
+<a href="#contact">Customer Support</a>
+</div>
+</div>
 
-  <div class="footer-bottom">
-    © <span id="year"></span> VAULTÉ. ALL RIGHTS RESERVED.
-    <br><br>SHOP • STYLE • LIVE BETTER
-  </div>
+<div class="footer-bottom">
+© <span id="year"></span> VAULTÉ. ALL RIGHTS RESERVED.
+<br><br>SHOP • STYLE • LIVE BETTER
+</div>
 </footer>
 
 <a href="https://wa.me/2348109140295" class="wa-float" target="_blank">
-  ✆ Chat on WhatsApp
+✆ Chat on WhatsApp
 </a>
 
 <div class="overlay" id="overlay"></div>
 
 <aside class="cart-drawer" id="cartDrawer">
-  <div class="cart-header">
-    <h3>YOUR SHOPPING BAG <span class="gold-text" id="drawerCount">0</span></h3>
-    <button class="close-btn" id="closeCart">×</button>
-  </div>
+<div class="cart-header">
+<h3>YOUR SHOPPING BAG <span class="gold-text" id="drawerCount">0</span></h3>
+<button class="close-btn" id="closeCart">×</button>
+</div>
 
-  <div class="cart-items" id="cartItems"></div>
+<div class="cart-items" id="cartItems"></div>
 
-  <div class="cart-footer">
-    <div class="cart-total">
-      <span>SUBTOTAL</span>
-      <span id="cartSubtotal">₦0</span>
-    </div>
-    <div class="cart-note">
-      Your selected products, sizes, quantities and prices will be carried into the secure checkout page.
-    </div>
-    <button class="gold-btn" id="checkoutButton">PROCEED TO CHECKOUT →</button>
-  </div>
+<div class="cart-footer">
+<div class="cart-total">
+<span>SUBTOTAL</span>
+<span id="cartSubtotal">₦0</span>
+</div>
+<div class="cart-note">
+Your selected products, sizes, quantities and prices will be carried into the secure checkout page.
+</div>
+<button class="gold-btn" id="checkoutButton">PROCEED TO CHECKOUT →</button>
+</div>
 </aside>
 
 <div class="toast" id="toast">Added to your shopping bag!</div>
@@ -642,568 +662,1001 @@ align-items:flex-start;border-bottom:1px solid var(--line);
 <script>
 /* =========================================
    VAULTÉ PRODUCT DATABASE
+
+   STOCK:
+   0-4 = RED
+   5+  = GREEN
+   0   = OUT OF STOCK
+
+   Replace the placeholder image names
+   with your actual image filenames.
 ========================================= */
 
 const products = [
+
 {
 id:1,
 name:"White T-Shirt",
 category:"T-Shirts",
 material:"100% Cotton",
 price:8000,
+stock:12,
 tag:"BESTSELLER",
-image:"Tshirt3.jpg",
+images:[
+"Tshirt3.jpg",
+"Tshirt3-back.jpg",
+"Tshirt3-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:2,
 name:"Blue T-Shirt",
 category:"T-Shirts",
 material:"100% Cotton",
 price:8000,
+stock:8,
 tag:"BESTSELLER",
-image:"Tshirt1.jpg",
+images:[
+"Tshirt1.jpg",
+"Tshirt1-back.jpg",
+"Tshirt1-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:3,
 name:"Grey T-Shirt",
 category:"T-Shirts",
 material:"100% Cotton",
 price:8000,
+stock:4,
 tag:"BESTSELLER",
-image:"Tshirt2.jpg",
+images:[
+"Tshirt2.jpg",
+"Tshirt2-back.jpg",
+"Tshirt2-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:4,
 name:"Black T-Shirt",
 category:"T-Shirts",
 material:"100% Cotton",
 price:8000,
+stock:15,
 tag:"BESTSELLER",
-image:"Tshirt4.jpg",
+images:[
+"Tshirt4.jpg",
+"Tshirt4-back.jpg",
+"Tshirt4-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:5,
 name:"A Set of 4 Shirts",
 category:"T-Shirts",
 material:"100% Cotton",
 price:30000,
+stock:6,
 tag:"BESTSELLER",
-image:"Shirts.jpg",
+images:[
+"Shirts.jpg",
+"Shirts-back.jpg",
+"Shirts-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:6,
 name:"Black Joggers",
 category:"Joggers",
 material:"Cotton Blend",
 price:16000,
+stock:3,
 tag:"COMFORT",
-image:"Jogger2.jpg",
+images:[
+"Jogger2.jpg",
+"Jogger2-back.jpg",
+"Jogger2-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:7,
 name:"Grey Joggers",
 category:"Joggers",
 material:"Cotton Blend",
 price:16000,
+stock:9,
 tag:"COMFORT",
-image:"Jogger3.jpg",
+images:[
+"Jogger3.jpg",
+"Jogger3-back.jpg",
+"Jogger3-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:8,
 name:"A Set of 4 Joggers",
 category:"Joggers",
 material:"Cotton Blend",
 price:16000,
+stock:5,
 tag:"COMFORT",
-image:"Joggers.jpg",
+images:[
+"Joggers.jpg",
+"Joggers-back.jpg",
+"Joggers-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
+
 {
 id:9,
 name:"Blue Jort",
 category:"Jorts",
 material:"Cotton Blend",
 price:13000,
+stock:11,
 tag:"EVERYDAY",
-image:"Jotter1.jpg",
+images:[
+"Jotter1.jpg",
+"Jotter1-back.jpg",
+"Jotter1-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
-  {
+
+{
 id:10,
 name:"Black Jort",
 category:"Jorts",
 material:"Polyester",
 price:13000,
+stock:2,
 tag:"EVERYDAY",
-image:"Jotter3.jpg",
+images:[
+"Jotter3.jpg",
+"Jotter3-back.jpg",
+"Jotter3-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
-  {
+
+{
 id:11,
 name:"A Set of 4 Jorts",
 category:"Jorts",
 material:"Cotton Blend",
 price:38000,
+stock:7,
 tag:"EVERYDAY",
-image:"Jotters.jpg",
+images:[
+"Jotters.jpg",
+"Jotters-back.jpg",
+"Jotters-detail.jpg"
+],
 sizes:["S","M","L","XL","XXL"]
 },
-  {
+
+{
 id:12,
 name:"Test",
 category:"Shoes",
 material:"Canvas",
 price:200,
+stock:10,
 tag:"CASUAL",
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85",
-sizes:["39","40","41","42","43","44","45"]
-},
-  /* 
-{
-id:12,
-name:"Premium Canvas Sneakers",
-category:"Shoes",
-material:"Canvas",
-price:28000,
-tag:"CASUAL",
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85",
-sizes:["39","40","41","42","43","44","45"]
-},
-{
-id:13,
-name:"Classic Corporate Shoes",
-category:"Shoes",
-material:"Leather",
-price:45000,
-tag:"FORMAL",
-image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=85",
-sizes:["39","40","41","42","43","44","45"]
-},
-{
-id:14,
-name:"Everyday Casual Sneakers",
-category:"Shoes",
-material:"Canvas",
-price:32000,
-tag:"NEW ARRIVAL",
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+images:[
+"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85",
+"shoe-side.jpg",
+"shoe-detail.jpg"
+],
 sizes:["39","40","41","42","43","44","45"]
 }
-*/
-];       
-  
+
+];
 
 /* =========================================
-   GLOBAL SETTINGS AND CART PERSISTENCE
+   GLOBAL SETTINGS
 ========================================= */
 
-const money = value => "₦" + Number(value).toLocaleString("en-NG");
-const $ = id => document.getElementById(id);
+const money=value=>"₦"+Number(value).toLocaleString("en-NG");
+const $=id=>document.getElementById(id);
 
-let currentCategory = "All";
-let cart = [];
+const safeStock=product=>
+Math.max(0,Math.floor(Number(product.stock)||0));
 
-/* Restore previously saved cart items. */
-try {
-  const savedCart = JSON.parse(localStorage.getItem("vaulteCart") || "[]");
+const productImage=product=>
+(product.images&&product.images[0])||"";
 
-  if (Array.isArray(savedCart)) {
-    cart = savedCart.map(item => ({
-      key: item.key || `${item.id}-${item.size}`,
-      id: Number(item.id),
-      size: String(item.size || ""),
-      qty: Math.max(1, Number(item.qty || 1))
-    })).filter(item => products.some(product => product.id === item.id));
-  }
-} catch (error) {
-  cart = [];
+let currentCategory="All";
+let cart=[];
+
+/* RESTORE CART */
+
+try{
+
+const savedCart=JSON.parse(
+localStorage.getItem("vaulteCart")||"[]"
+);
+
+if(Array.isArray(savedCart)){
+
+cart=savedCart.map(item=>({
+
+key:item.key||`${item.id}-${item.size}`,
+id:Number(item.id),
+size:String(item.size||""),
+qty:Math.max(1,Number(item.qty||1))
+
+})).filter(item=>
+products.some(product=>product.id===item.id)
+);
+
 }
 
-/*
-  This is the information the checkout page reads.
-  The key must remain "vaulteCart" on both pages.
-*/
-function saveCartForCheckout() {
-  const checkoutCart = cart.map(item => {
-    const product = products.find(p => p.id === item.id);
-    if (!product) return null;
+}catch(error){
 
-    return {
-      id: product.id,
-      name: product.name,
-      price: Number(product.price),
-      size: item.size,
-      qty: Number(item.qty),
-      image: product.image,
-      material: product.material
-    };
-  }).filter(Boolean);
+cart=[];
 
-  localStorage.setItem("vaulteCart", JSON.stringify(checkoutCart));
+}
+
+/* CHECKOUT DATA */
+
+function saveCartForCheckout(){
+
+const checkoutCart=cart.map(item=>{
+
+const product=products.find(p=>p.id===item.id);
+
+if(!product)return null;
+
+return{
+
+id:product.id,
+name:product.name,
+price:Number(product.price),
+size:item.size,
+qty:Number(item.qty),
+image:productImage(product),
+images:product.images,
+material:product.material
+
+};
+
+}).filter(Boolean);
+
+localStorage.setItem(
+"vaulteCart",
+JSON.stringify(checkoutCart)
+);
+
 }
 
 /* =========================================
-   PRODUCT DISPLAY AND FILTERING
+   PRODUCT DISPLAY
 ========================================= */
 
-function renderProducts() {
-  const search = $("searchProducts").value.toLowerCase();
-  const material = $("materialFilter").value;
-  const sort = $("sortProducts").value;
+function renderProducts(){
 
-  let filtered = products.filter(product => {
-    const categoryMatch =
-      currentCategory === "All" ||
-      product.category === currentCategory;
+const search=$("searchProducts").value.toLowerCase().trim();
+const material=$("materialFilter").value;
+const sort=$("sortProducts").value;
 
-    const materialMatch =
-      material === "All" ||
-      product.material === material;
+let filtered=products.filter(product=>{
 
-    const searchMatch =
-      product.name.toLowerCase().includes(search) ||
-      product.category.toLowerCase().includes(search) ||
-      product.material.toLowerCase().includes(search);
+const categoryMatch=
+currentCategory==="All"||
+product.category===currentCategory;
 
-    return categoryMatch && materialMatch && searchMatch;
-  });
+const materialMatch=
+material==="All"||
+product.material===material;
 
-  if (sort === "low") filtered.sort((a,b) => a.price-b.price);
-  if (sort === "high") filtered.sort((a,b) => b.price-a.price);
-  if (sort === "az") filtered.sort((a,b) => a.name.localeCompare(b.name));
+const searchMatch=
+product.name.toLowerCase().includes(search)||
+product.category.toLowerCase().includes(search)||
+product.material.toLowerCase().includes(search);
 
-  $("productGrid").innerHTML = filtered.length
-    ? filtered.map(product => `
-      <div class="product-card">
-        <div class="product-image">
-          <img src="${product.image}"
-            alt="${product.name}"
-            loading="lazy"
-            onerror="this.style.opacity='.2'">
-          <span class="product-tag">${product.tag}</span>
-        </div>
+return categoryMatch&&materialMatch&&searchMatch;
 
-        <div class="product-details">
-          <h3>${product.name}</h3>
+});
 
-          <div class="product-material">
-            Material: ${product.material}
-          </div>
+if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
+if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
+if(sort==="az")filtered.sort((a,b)=>a.name.localeCompare(b.name));
 
-          <div class="product-price">
-            ${money(product.price)}
-            <small>/ in stock<small>
-          </div>
+$("productGrid").innerHTML=filtered.length?
 
-          <div class="product-options">
-            <select id="size-${product.id}" aria-label="Select size">
-              ${product.sizes.map(size =>
-                `<option value="${size}">${product.category === "Shoes" ? "UK " : ""}${size}</option>`
-              ).join("")}
-            </select>
+filtered.map(product=>{
 
-            <input type="number"
-              id="qty-${product.id}"
-              value="1"
-              min="1"
-              max="99"
-              aria-label="Quantity">
-          </div>
+const stock=safeStock(product);
 
-          <button class="add-cart" onclick="addToCart(${product.id})">
-            ADD TO BAG +
-          </button>
-        </div>
-      </div>
-    `).join("")
-    : `<div class="no-products">No matching products found. Try another filter.</div>`;
+const stockClass=
+stock===0?"out-stock":
+stock<5?"low-stock":
+"in-stock";
+
+const stockText=
+stock===0?"OUT OF STOCK":
+`${stock} REMAINING`;
+
+const images=(product.images||[]).slice(0,3);
+
+while(images.length<3){
+images.push(images[0]||"");
+}
+
+return`
+
+<article class="product-card"
+data-product-card="${product.id}">
+
+<div class="product-image">
+
+<img
+id="main-image-${product.id}"
+src="${images[0]}"
+alt="${product.name}"
+loading="lazy"
+onerror="this.style.opacity='.25'">
+
+<span class="product-tag">${product.tag}</span>
+
+</div>
+
+<div class="product-gallery-thumbs">
+
+${images.map((src,index)=>`
+
+<button
+type="button"
+class="product-thumb ${index===0?"active":""}"
+data-gallery-product="${product.id}"
+data-gallery-index="${index}"
+aria-label="View photo ${index+1}">
+
+<img src="${src}" alt="" loading="lazy">
+
+</button>
+
+`).join("")}
+
+</div>
+
+<div class="product-details">
+
+<h3>${product.name}</h3>
+
+<div class="product-material">
+Material: ${product.material}
+</div>
+
+<div class="stock-status ${stockClass}">
+<span class="stock-dot"></span>
+${stockText}
+</div>
+
+<div class="product-price">
+${money(product.price)}
+</div>
+
+<div class="product-options">
+
+<select id="size-${product.id}" aria-label="Select size">
+
+${product.sizes.map(size=>`
+
+<option value="${size}">
+${product.category==="Shoes"?"UK ":""}${size}
+</option>
+
+`).join("")}
+
+</select>
+
+<input
+type="number"
+id="qty-${product.id}"
+value="1"
+min="1"
+max="${stock}"
+${stock===0?"disabled":""}
+aria-label="Quantity"
+${stock>0?`onchange="validateProductQty(${product.id})"`:""}>
+
+</div>
+
+<button
+class="add-cart"
+type="button"
+onclick="addToCart(${product.id})"
+${stock===0?"disabled":""}>
+
+${stock===0?"OUT OF STOCK":"ADD TO BAG +"}
+
+</button>
+
+</div>
+</article>
+
+`;
+
+}).join("")
+
+:`<div class="no-products">
+No matching products found. Try another filter.
+</div>`;
+
+}
+
+/* =========================================
+   PRODUCT IMAGE GALLERY
+========================================= */
+
+function setProductImage(productId,imageIndex){
+
+const product=products.find(
+p=>p.id===Number(productId)
+);
+
+if(!product||!product.images||!product.images[imageIndex])return;
+
+const mainImage=$(`main-image-${productId}`);
+
+if(mainImage){
+mainImage.src=product.images[imageIndex];
+}
+
+const card=document.querySelector(
+`[data-product-card="${productId}"]`
+);
+
+if(card){
+
+card.querySelectorAll(".product-thumb").forEach(
+(button,index)=>{
+
+button.classList.toggle(
+"active",
+index===Number(imageIndex)
+);
+
+});
+
+}
+
+}
+
+document.addEventListener("click",event=>{
+
+const thumb=event.target.closest("[data-gallery-product]");
+
+if(thumb){
+
+setProductImage(
+thumb.dataset.galleryProduct,
+Number(thumb.dataset.galleryIndex)
+);
+
+}
+
+});
+
+/* VALIDATE PRODUCT QUANTITY */
+
+function validateProductQty(id){
+
+const product=products.find(p=>p.id===Number(id));
+const input=$(`qty-${id}`);
+
+if(!product||!input)return;
+
+const stock=safeStock(product);
+
+let qty=parseInt(input.value,10)||1;
+
+qty=Math.max(1,Math.min(stock,qty));
+
+input.value=stock?qty:0;
+
 }
 
 /* =========================================
    CATEGORY TABS
 ========================================= */
 
-function setCategory(category) {
-  currentCategory = category;
+function setCategory(category){
 
-  document.querySelectorAll(".category-tabs button").forEach(button => {
-    button.classList.toggle("active", button.dataset.filter === category);
-  });
+currentCategory=category;
 
-  renderProducts();
+document.querySelectorAll(".category-tabs button")
+.forEach(button=>{
+
+button.classList.toggle(
+"active",
+button.dataset.filter===category
+);
+
+});
+
+renderProducts();
+
 }
 
-document.querySelectorAll(".category-tabs button").forEach(button => {
-  button.addEventListener("click", () => setCategory(button.dataset.filter));
+document.querySelectorAll(".category-tabs button")
+.forEach(button=>{
+
+button.addEventListener("click",()=>{
+setCategory(button.dataset.filter);
+});
+
 });
 
 /* =========================================
    ADD TO CART
 ========================================= */
 
-function addToCart(id) {
-  const product = products.find(p => p.id === Number(id));
-  if (!product) return;
+function addToCart(id){
 
-  const size = $("size-" + id).value;
-  const quantity = Math.max(
-    1,
-    Math.min(99, parseInt($("qty-" + id).value) || 1)
-  );
+const product=products.find(p=>p.id===Number(id));
 
-  const key = id + "-" + size;
-  const existing = cart.find(item => item.key === key);
+if(!product)return;
 
-  if (existing) {
-    existing.qty = Math.min(99, existing.qty + quantity);
-  } else {
-    cart.push({
-      key,
-      id: product.id,
-      size,
-      qty: quantity
-    });
-  }
+const stock=safeStock(product);
 
-  saveCartForCheckout();
-  renderCart();
-  showToast("Added to your shopping bag!");
+if(stock===0){
+
+showToast("This product is currently out of stock.");
+return;
+
+}
+
+const size=$("size-"+id).value;
+
+const quantity=Math.max(
+1,
+Math.min(
+stock,
+parseInt($("qty-"+id).value,10)||1
+)
+);
+
+const key=id+"-"+size;
+
+const existing=cart.find(item=>item.key===key);
+
+const alreadyInCart=existing?existing.qty:0;
+
+if(alreadyInCart+quantity>stock){
+
+showToast(
+`Only ${Math.max(0,stock-alreadyInCart)} more available for this size selection.`
+);
+
+return;
+
+}
+
+if(existing){
+
+existing.qty+=quantity;
+
+}else{
+
+cart.push({
+
+key,
+id:product.id,
+size,
+qty:quantity
+
+});
+
+}
+
+saveCartForCheckout();
+renderCart();
+
+showToast("Added to your shopping bag!");
+
 }
 
 /* =========================================
    CART DISPLAY
 ========================================= */
 
-function renderCart() {
-  const totalQuantity = cart.reduce((sum,item) => sum + item.qty,0);
+function renderCart(){
 
-  const subtotal = cart.reduce((sum,item) => {
-    const product = products.find(p => p.id === item.id);
-    return sum + (product ? product.price * item.qty : 0);
-  },0);
+const totalQuantity=cart.reduce(
+(sum,item)=>sum+item.qty,0
+);
 
-  $("cartCount").textContent = totalQuantity;
-  $("drawerCount").textContent = totalQuantity;
-  $("cartSubtotal").textContent = money(subtotal);
+const subtotal=cart.reduce((sum,item)=>{
 
-  $("cartItems").innerHTML = cart.length
-    ? cart.map(item => {
-        const product = products.find(p => p.id === item.id);
-        if (!product) return "";
+const product=products.find(p=>p.id===item.id);
 
-        return `
-          <div class="cart-item">
-            <img src="${product.image}" alt="${product.name}">
-            <div>
-              <h4>${product.name}</h4>
-              <p>${product.material} · Size ${item.size}</p>
-              <strong>${money(product.price * item.qty)}</strong>
+return sum+(product?product.price*item.qty:0);
 
-              <div class="qty-controls">
-                <button onclick="changeQuantity('${item.key}',-1)">−</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQuantity('${item.key}',1)">+</button>
-              </div>
-            </div>
+},0);
 
-            <button class="remove-item"
-              onclick="removeCartItem('${item.key}')">
-              REMOVE
-            </button>
-          </div>
-        `;
-      }).join("")
-    : `<div class="no-products">
-        Your shopping bag is currently empty.
-        <br><br>
-        Explore the VAULTÉ collection to get started.
-      </div>`;
+$("cartCount").textContent=totalQuantity;
+$("drawerCount").textContent=totalQuantity;
+$("cartSubtotal").textContent=money(subtotal);
 
-  $("checkoutButton").disabled = !cart.length;
-  $("checkoutButton").style.opacity = cart.length ? "1" : ".45";
+$("cartItems").innerHTML=cart.length?
 
-  saveCartForCheckout();
+cart.map(item=>{
+
+const product=products.find(p=>p.id===item.id);
+
+if(!product)return "";
+
+const stock=safeStock(product);
+
+const sameProductQty=cart
+.filter(cartItem=>cartItem.id===product.id)
+.reduce((sum,cartItem)=>sum+cartItem.qty,0);
+
+const canIncrease=sameProductQty<stock;
+
+return`
+
+<div class="cart-item">
+
+<img src="${productImage(product)}" alt="${product.name}">
+
+<div>
+
+<h4>${product.name}</h4>
+
+<p>${product.material} · Size ${item.size}</p>
+
+<strong>${money(product.price*item.qty)}</strong>
+
+<div class="qty-controls">
+
+<button
+type="button"
+onclick="changeQuantity('${item.key}',-1)">
+−
+</button>
+
+<span>${item.qty}</span>
+
+<button
+type="button"
+onclick="changeQuantity('${item.key}',1)"
+${!canIncrease?"disabled":""}>
++
+</button>
+
+</div>
+
+</div>
+
+<button
+class="remove-item"
+type="button"
+onclick="removeCartItem('${item.key}')">
+REMOVE
+</button>
+
+</div>
+
+`;
+
+}).join("")
+
+:`<div class="no-products">
+Your shopping bag is currently empty.
+<br><br>
+Explore the VAULTÉ collection to get started.
+</div>`;
+
+$("checkoutButton").disabled=!cart.length;
+
+$("checkoutButton").style.opacity=
+cart.length?"1":".45";
+
+saveCartForCheckout();
+
 }
 
 /* =========================================
-   UPDATE QUANTITY
+   CHANGE CART QUANTITY
 ========================================= */
 
-function changeQuantity(key,change) {
-  const item = cart.find(x => x.key === key);
-  if (!item) return;
+function changeQuantity(key,change){
 
-  item.qty += change;
+const item=cart.find(x=>x.key===key);
 
-  if (item.qty <= 0) {
-    cart = cart.filter(x => x.key !== key);
-  }
+if(!item)return;
 
-  renderCart();
+const product=products.find(p=>p.id===item.id);
+
+if(!product)return;
+
+if(change>0){
+
+const sameProductQty=cart
+.filter(cartItem=>cartItem.id===product.id)
+.reduce((sum,cartItem)=>sum+cartItem.qty,0);
+
+if(sameProductQty>=safeStock(product)){
+
+showToast("You have reached the available stock quantity.");
+
+return;
+
 }
 
-/* =========================================
-   REMOVE PRODUCT
-========================================= */
+}
 
-function removeCartItem(key) {
-  cart = cart.filter(item => item.key !== key);
-  renderCart();
+item.qty+=change;
+
+if(item.qty<=0){
+
+cart=cart.filter(x=>x.key!==key);
+
+}
+
+renderCart();
+
+}
+
+/* REMOVE PRODUCT */
+
+function removeCartItem(key){
+
+cart=cart.filter(item=>item.key!==key);
+
+renderCart();
+
 }
 
 /* =========================================
    CART DRAWER
 ========================================= */
 
-function openCart() {
-  $("overlay").classList.add("show");
-  $("cartDrawer").classList.add("open");
+function openCart(){
+
+$("overlay").classList.add("show");
+$("cartDrawer").classList.add("open");
+
 }
 
-function closeCart() {
-  $("overlay").classList.remove("show");
-  $("cartDrawer").classList.remove("open");
+function closeCart(){
+
+$("overlay").classList.remove("show");
+$("cartDrawer").classList.remove("open");
+
 }
 
-$("openCart").onclick = openCart;
-$("closeCart").onclick = closeCart;
-$("overlay").onclick = closeCart;
+$("openCart").onclick=openCart;
+$("closeCart").onclick=closeCart;
+$("overlay").onclick=closeCart;
 
 /* =========================================
-   CONNECT TO THE DEDICATED CHECKOUT PAGE
+   CHECKOUT CONNECTION
 ========================================= */
 
-$("checkoutButton").onclick = () => {
-  if (!cart.length) {
-    showToast("Your shopping bag is empty.");
-    return;
-  }
+$("checkoutButton").onclick=()=>{
 
-  /*
-    Save complete product information before leaving
-    the shopping page. checkout.html reads this data.
-  */
-  saveCartForCheckout();
+if(!cart.length){
 
-  /*
-    Both index.html and checkout.html should be
-    saved in the same website folder.
-  */
-  window.location.href = "checkout.html";
+showToast("Your shopping bag is empty.");
+return;
+
+}
+
+/* Validate stock before checkout */
+
+for(const item of cart){
+
+const product=products.find(p=>p.id===item.id);
+
+const totalForProduct=cart
+.filter(x=>x.id===item.id)
+.reduce((sum,x)=>sum+x.qty,0);
+
+if(!product||totalForProduct>safeStock(product)){
+
+showToast(
+`Please review the available stock for ${product?product.name:"a product"}.`
+);
+
+return;
+
+}
+
+}
+
+saveCartForCheckout();
+
+window.location.href="checkout.html";
+
 };
 
 /* =========================================
    SEARCH AND FILTERS
 ========================================= */
 
-$("searchProducts").addEventListener("input",renderProducts);
-$("materialFilter").addEventListener("change",renderProducts);
-$("sortProducts").addEventListener("change",renderProducts);
+$("searchProducts").addEventListener(
+"input",
+renderProducts
+);
+
+$("materialFilter").addEventListener(
+"change",
+renderProducts
+);
+
+$("sortProducts").addEventListener(
+"change",
+renderProducts
+);
 
 /* =========================================
    COLLECTION SHORTCUTS
 ========================================= */
 
-function jumpToCategory(category) {
-  setCategory(category);
-  $("shop").scrollIntoView({behavior:"smooth"});
-}
+function jumpToCategory(category){
 
-document.querySelectorAll("[data-jump]").forEach(card => {
-  card.addEventListener("click",() => {
-    jumpToCategory(card.dataset.jump);
-  });
+setCategory(category);
+
+$("shop").scrollIntoView({
+behavior:"smooth"
 });
 
-document.querySelectorAll("[data-category-link]").forEach(link => {
-  link.addEventListener("click",() => {
-    setCategory(link.dataset.categoryLink);
-    $("navLinks").classList.remove("show");
-  });
+}
+
+document.querySelectorAll("[data-jump]")
+.forEach(card=>{
+
+card.addEventListener("click",()=>{
+jumpToCategory(card.dataset.jump);
+});
+
+});
+
+document.querySelectorAll("[data-category-link]")
+.forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+setCategory(link.dataset.categoryLink);
+
+$("navLinks").classList.remove("show");
+
+});
+
 });
 
 /* =========================================
    MOBILE NAVIGATION
 ========================================= */
 
-$("menuToggle").onclick = () => {
-  $("navLinks").classList.toggle("show");
+$("menuToggle").onclick=()=>{
+
+$("navLinks").classList.toggle("show");
+
 };
 
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click",() => {
-    $("navLinks").classList.remove("show");
-  });
+document.querySelectorAll("#navLinks a")
+.forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+$("navLinks").classList.remove("show");
+
+});
+
 });
 
 /* =========================================
-   AUTOMATIC HERO IMAGE SLIDER
+   HERO SLIDER
 ========================================= */
 
-let currentSlide = 0;
-const slides = document.querySelectorAll(".slide");
+let currentSlide=0;
 
-function showSlide(index) {
-  slides.forEach(slide => slide.classList.remove("active"));
+const slides=document.querySelectorAll(".slide");
 
-  currentSlide = (index + slides.length) % slides.length;
-  slides[currentSlide].classList.add("active");
+function showSlide(index){
 
-  $("slideNumber").textContent =
-    "0" + (currentSlide + 1) + " / 0" + slides.length;
+slides.forEach(slide=>
+slide.classList.remove("active")
+);
+
+currentSlide=(index+slides.length)%slides.length;
+
+slides[currentSlide].classList.add("active");
+
+$("slideNumber").textContent=
+"0"+(currentSlide+1)+" / 0"+slides.length;
+
 }
 
-$("nextSlide").onclick = () => showSlide(currentSlide + 1);
-$("previousSlide").onclick = () => showSlide(currentSlide - 1);
+$("nextSlide").onclick=()=>showSlide(currentSlide+1);
 
-let sliderTimer = setInterval(() => {
-  showSlide(currentSlide + 1);
+$("previousSlide").onclick=()=>showSlide(currentSlide-1);
+
+let sliderTimer=setInterval(()=>{
+
+showSlide(currentSlide+1);
+
 },5500);
 
-document.querySelector(".hero").addEventListener("mouseenter",() => {
-  clearInterval(sliderTimer);
+document.querySelector(".hero")
+.addEventListener("mouseenter",()=>{
+
+clearInterval(sliderTimer);
+
 });
 
-document.querySelector(".hero").addEventListener("mouseleave",() => {
-  clearInterval(sliderTimer);
-  sliderTimer = setInterval(() => showSlide(currentSlide + 1),5500);
+document.querySelector(".hero")
+.addEventListener("mouseleave",()=>{
+
+clearInterval(sliderTimer);
+
+sliderTimer=setInterval(
+()=>showSlide(currentSlide+1),
+5500
+);
+
 });
 
 /* =========================================
    TOAST NOTIFICATION
 ========================================= */
 
-function showToast(message) {
-  $("toast").textContent = message;
-  $("toast").classList.add("show");
+function showToast(message){
 
-  setTimeout(() => {
-    $("toast").classList.remove("show");
-  },2200);
+$("toast").textContent=message;
+
+$("toast").classList.add("show");
+
+setTimeout(()=>{
+
+$("toast").classList.remove("show");
+
+},2200);
+
 }
 
 /* =========================================
    INITIALIZATION
 ========================================= */
 
-$("year").textContent = new Date().getFullYear();
+$("year").textContent=new Date().getFullYear();
 
 renderProducts();
 renderCart();
 
-window.addEventListener("load",() => {
-  setTimeout(() => {
-    $("preloader").classList.add("hide");
-    document.body.classList.remove("loading");
-  },1700);
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+$("preloader").classList.add("hide");
+
+document.body.classList.remove("loading");
+
+},1700);
+
 });
+
 </script>
 
 </body>
